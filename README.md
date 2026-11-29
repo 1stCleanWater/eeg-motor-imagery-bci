@@ -13,8 +13,9 @@ PhysioNet EEG Motor Movement/Imagery Dataset(EEGBCI)을 사용해 전처리, CSP
 1. 개인별로 학습한 CSP + LDA 모델은 어느 정도의 분류 성능을 보이는가?
 2. 여러 피험자의 데이터로 학습한 모델이 새로운 피험자에게도 일반화되는가?
 3. 새로운 사용자의 소량 데이터를 추가하면 분류 성능을 개선할 수 있는가?
+4. 같은 조건에서 딥러닝 모델(EEGNet)은 CSP + LDA와 비교해 어떤 성능을 보이는가?
 
-이를 확인하기 위해 subject-specific Nested Cross-Validation, Leave-One-Subject-Out(LOSO), personal calibration 실험을 순차적으로 비교했습니다.
+이를 확인하기 위해 subject-specific Nested Cross-Validation, Leave-One-Subject-Out(LOSO), personal calibration 실험을 순차적으로 비교하고, 마지막으로 같은 조건에서 EEGNet과 비교했습니다.
 
 ## Dataset
 
@@ -71,12 +72,15 @@ LOSO 환경에서 새로운 사용자의 소량 EEG trial을 학습 데이터에
 | LOSO + 5 calibration trials | 54.6% | 소량의 개인 데이터 추가 |
 | LOSO + 10 calibration trials | 57.8% | 해당 calibration 조건에서 관찰된 평균 성능 |
 | LOSO + 20 calibration trials | 59.2% | 해당 calibration 조건에서 관찰된 평균 성능 |
+| EEGNet (개인별 5-fold CV) | 61.2% | 같은 분할의 CSP + LDA(56.9%)보다 평균은 높으나 피험자별 편차가 큼 |
+| EEGNet (LOSO) | 49.3% | 새로운 피험자에서는 EEGNet도 우연 수준 |
 
 Subject-specific 모델에서는 평균 **59.8%**의 정확도를 보였지만, 완전히 새로운 피험자를 대상으로 한 LOSO에서는 평균 **54.4%**로 성능이 낮아졌습니다.
 
 새로운 사용자의 calibration 데이터를 0개에서 20개로 늘렸을 때 평균 정확도는 **54.4%에서 59.2%로 관찰**되었습니다. 다만 피험자별 변화에는 차이가 있었으며, 조건별 평가 trial이 달라 개선 효과는 탐색적으로 해석했습니다.
 
-이 결과는 EEG 기반 BCI에서 **피험자 간 차이(inter-subject variability)**가 새로운 사용자에 대한 일반화 성능을 제한할 수 있으며, 소량의 개인별 calibration 데이터가 이를 일부 보완할 가능성이 있음을 보여줍니다.
+이 결과는 EEG 기반 BCI에서 **피험자 간 차이(inter-subject variability)**가 새로운 사용자에 대한 일반화 성능을 제한할 수 있으며, 소량의 개인별 calibration 데이터가 이를 일부 보완할 가능성이 있음을 보여줍니다.  
+같은 조건에서 EEGNet으로 바꿔도 LOSO 평균은 49.3%에 그쳐, 이 일반화 문제는 분류 모델을 바꾸는 것만으로는 해결되지 않았습니다. (자세한 비교는 [EEGNet vs CSP + LDA](#eegnet-vs-csp--lda) 참고)
 
 ## Main Results
 
